@@ -1,0 +1,433 @@
+<style>
+/* ================================================
+   Full-Page Gallery Styling (with Filters + Navbar)
+=================================================== */
+
+:root {
+  --bg: #faf6f4;
+  --card: #ffffff;
+  --muted: #555;
+  --accent: #b22222; /* Deep red */
+  --accent-dark: #8b1a1a;
+  --gold: #ffd700;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --gap: 22px;
+  font-family: "Poppins", "Inter", Arial, sans-serif;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(180deg, var(--bg), #fff 85%);
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 30px 16px 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  border-bottom: 4px solid var(--gold);
+  position: relative;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+header p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ===== NAVBAR ===== */
+#nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 14px 20px;
+  margin: 20px auto 40px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1100px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+#nav-links li {
+  display: inline-block;
+}
+
+#nav-links a {
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+#nav-links a:hover {
+  color: var(--gold);
+  background: none;
+  transform: translateY(-2px);
+}
+
+/* ===== CONTROLS (Search + Buttons + Filters) ===== */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 auto 24px;
+  width: 90%;
+  max-width: 1100px;
+}
+
+.search {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+  min-width: 220px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: border-color 0.2s;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px auto 35px;
+  width: 90%;
+  max-width: 1100px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.chip:hover {
+  background: #fff7f6;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+/* ===== GALLERY GRID ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--gap);
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
+.meta {
+  padding: 14px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  header h1 { font-size: 22px; }
+  #nav-links { gap: 14px; padding: 12px; }
+  #nav-links a { font-size: 15px; padding: 8px 12px; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .filters { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 480px) {
+  .gallery { width: 94%; gap: 16px; }
+  header { padding: 22px 12px 16px; }
+}
+</style>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div>
+                    <ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+
+
+          <h1>Gallery</h1>
+          <p class="lead">A small visual tour — fields, history, culture and crafts.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search" class="search" placeholder="Search photos...">
+      <button id="openAll" class="btn">Open Gallery</button>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="chip active" data-filter="all">All</div>
+      <div class="chip" data-filter="landscape">History</div>
+      <div class="chip" data-filter="people">Temple</div>
+      <div class="chip" data-filter="festival">Monuments</div>
+      <div class="chip" data-filter="craft">Crafts</div>
+    </div>
+
+    <section class="gallery" id="gallery">
+      <article class="card" data-tags="craft,art" data-title="Chappal Craft">
+        <div class="tag">Crafts</div>
+        <img src="chappal-1.jpg" alt="Village craft">
+      </article>
+
+      <article class="card" data-tags="people,temple" data-title="Temple Entrance">
+        <div class="tag">Temple</div>
+        <img src="temple1.jpg" alt="Temple entrance">
+      </article>
+
+      <article class="card" data-tags="festival,monuments" data-title="Ancient Monument">
+        <div class="tag">Monuments</div>
+        <img src="monument2.jpg" alt="Ancient monument">
+      </article>
+
+      <article class="card" data-tags="landscape,history" data-title="Historical Fort">
+        <div class="tag">History</div>
+        <img src="history-1.jpg" alt="Fort">
+      </article>
+
+      <article class="card" data-tags="landscape,monuments" data-title="Village Chowk">
+        <div class="tag">Monuments</div>
+        <img src="chowk.jpg" alt="Village center">
+      </article>
+
+      <article class="card" data-tags="craft,art" data-title="Leather Craft">
+        <div class="tag">Crafts</div>
+        <img src="chappal2.jpg" alt="Leather work">
+      </article>
+
+      <article class="card" data-tags="people,temple" data-title="Temple Festival">
+        <div class="tag">Temple</div>
+        <img src="temple2.jpg" alt="Temple celebration">
+      </article>
+      <article class="card" data-tags="craft,art" data-title="Auditorium">
+        <div class="tag">Monuments</div>
+        <img src="auditorium.jpg" alt="auditorium">
+      </article>
+
+      <article class="card" data-tags="landscape,history" data-title="Old Monument">
+        <div class="tag">History</div>
+        <img src="history2.jpg" alt="Historical site">
+      </article>
+    </section>
+  </div>
+
+  <!-- Lightbox modal -->
+  <div class="modal" id="modal">
+    <div class="nav-arrow nav-left" id="prev">❮</div>
+    <div class="modal-content" id="modalContent">
+      <div class="modal-close" id="close">✕</div>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+    <div class="nav-arrow nav-right" id="next">❯</div>
+  </div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+    const cards = Array.from(gallery.querySelectorAll('.card'));
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const search = document.getElementById('search');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const close = document.getElementById('close');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let currentIndex = 0;
+
+    function showOnly(filter) {
+      cards.forEach((c) => {
+        const tags = c.dataset.tags.split(',');
+        c.style.display = (filter === 'all' || tags.includes(filter)) ? '' : 'none';
+      });
+    }
+
+    chips.forEach((ch) => {
+      ch.addEventListener('click', () => {
+        chips.forEach((x) => x.classList.remove('active'));
+        ch.classList.add('active');
+        const f = ch.dataset.filter;
+        showOnly(f);
+      });
+    });
+
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      cards.forEach((c) => {
+        const title = c.dataset.title.toLowerCase();
+        const tags = c.dataset.tags.toLowerCase();
+        c.style.display = (!q || title.includes(q) || tags.includes(q)) ? '' : 'none';
+      });
+    });
+
+    function openModal(index) {
+      currentIndex = index;
+      const card = cards[index];
+      modalImg.src = card.querySelector('img').src;
+      modalImg.alt = card.dataset.title;
+      modalCaption.textContent = card.dataset.title;
+      modal.classList.add('open');
+    }
+
+    cards.forEach((c, i) => {
+      c.addEventListener('click', () => openModal(i));
+    });
+
+    function closeModal() { modal.classList.remove('open'); }
+    close.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    prev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      do {
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+      } while (cards[currentIndex].style.display === 'none');
+      openModal(currentIndex);
+    });
+
+    next.addEventListener('click', (e) => {
+      e.stopPropagation();
+      do {
+        currentIndex = (currentIndex + 1) % cards.length;
+      } while (cards[currentIndex].style.display === 'none');
+      openModal(currentIndex);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'ArrowRight') next.click();
+      if (e.key === 'ArrowLeft') prev.click();
+      if (e.key === 'Escape') close.click();
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      chips.forEach((x) => x.classList.remove('active'));
+      chips[0].classList.add('active');
+      search.value = '';
+      showOnly('all');
+    });
+
+    document.getElementById('openAll').addEventListener('click', () => {
+      const visible = cards.findIndex((c) => c.style.display !== 'none');
+      if (visible >= 0) openModal(visible);
+    });
+
+    showOnly('all');
+  </script>
+</body>
+</html>

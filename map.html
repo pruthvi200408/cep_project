@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Senapati Kapshi — Historical Landmarks</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <style>
+ /* ===============================
+   Navigation Bar Styling (Uniform for All Pages)
+   =============================== */
+
+#nav-links {
+  list-style: none;
+  margin: 14px auto 0;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1100px;
+  width: 90%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(139,69,19,0.12), rgba(181,101,29,0.08));
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* each menu item */
+#nav-links li {
+  display: inline-block;
+}
+
+/* link styling */
+#nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  color: #fff;
+  background: transparent;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: "Poppins", Arial, sans-serif;
+  border-radius: 6px;
+  transition: color 0.22s ease, transform 0.12s ease;
+}
+
+/* hover effect — only yellow text, no yellow background */
+#nav-links a:hover {
+  color: #FFD700; /* golden yellow text */
+  background: none; /* no yellow box */
+  transform: translateY(-2px);
+}
+
+/* responsive mobile layout */
+@media (max-width: 768px) {
+  #nav-links {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #nav-links a {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+}
+
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+    header {
+      background: #8B0000;
+      color: #fff;
+      text-align: center;
+      padding: 14px 10px;
+    }
+    
+    #map {
+      width: 100%;
+      height: 650px;
+    }
+
+    .controls {
+      width: 90%;
+      max-width: 1100px;
+      margin: 10px auto;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #b5651d;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #8b4513;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      background: #222;
+      color: #fff;
+    }
+
+    /* Tooltip styling */
+    .leaflet-tooltip.custom-label {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #b22222;
+      color: #111;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      text-align: center;
+    }
+    .leaflet-tooltip.custom-label a {
+      color: #8B0000;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .leaflet-tooltip.custom-label a:hover {
+      text-decoration: underline;
+    }
+
+    /* Info box styling */
+    .info-box {
+      position: absolute;
+      top: 100px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      width: 280px;
+      max-width: 90%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    .info-box h3 {
+      margin-top: 0;
+      color: #8B0000;
+      font-size: 1.2em;
+      text-align: center;
+    }
+    .info-item {
+      margin-bottom: 10px;
+      border-left: 4px solid #b5651d;
+      padding-left: 8px;
+    }
+    .info-item strong {
+      color: #8B0000;
+    }
+
+    /* Collapsible button */
+    .info-toggle {
+      position: absolute;
+      top: 105px;
+      right: 20px;
+      background: #b5651d;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 1100;
+      transition: background 0.3s;
+    }
+    .info-toggle:hover {
+      background: #8b4513;
+    }
+
+    @media (max-width: 700px) {
+      #map { height: 420px; }
+      .info-box {
+        width: 95%;
+        right: 0;
+        left: 0;
+        margin: 10px auto;
+      }
+      .info-toggle {
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+<!-- put this inside <header> where your title is -->
+<h1>Senapati Kapshi — Historical Landmarks</h1>
+<p>Explore the proud heritage of Sar Senapati Santaji Ghorpade in Kapshi.</p>
+
+<!-- NAV LINKS: must be exactly this (id="nav-links") -->
+<ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+
+
+  </header>
+
+
+
+  <div style="position: relative;">
+    <button class="info-toggle" onclick="toggleInfo()">ℹ️ Info</button>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Info box with landmark descriptions -->
+    <div id="infoBox" class="info-box">
+      <h3>🕊️ Landmark Information</h3>
+
+      <div class="info-item">
+        <strong>🏛️ Sar Senapati Santaji Ghorpade Memorial (Smruti Sthal)</strong><br>
+        Built to honor the bravery and leadership of Sar Senapati Santaji Ghorpade.
+      </div>
+
+      <div class="info-item">
+        <strong>⚔️ Sar Senapati Santaji Ghorpade Samadhi Sthal</strong><br>
+        The resting place of the great Maratha warrior — a symbol of valor and devotion.
+      </div>
+
+      <div class="info-item">
+        <strong>🏠 Sar Senapati Santaji Ghorpade Home</strong><br>
+        The ancestral home near Rani Vijayadevi High School, representing his lasting legacy.
+      </div>
+
+      <div class="info-item">
+        <strong>👞 Sheetal Leather Works (Kapshi)</strong><br>
+        A local leather craft shop continuing the traditional artistry of Kapshi.
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 Senapati Kapshi | Map: OpenStreetMap + Leaflet</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    const locations = [
+      {
+        name: "🏛️ Sar Senapati Santaji Ghorpade Memorial (Smruti Sthal)",
+        lat: 16.335517044786993,
+        lon: 74.2858130422288
+      },
+      {
+        name: "⚔️ Sar Senapati Santaji Ghorpade Samadhi Sthal",
+        lat: 16.3355776574159,
+        lon: 74.28636374563831
+      },
+      {
+        name: "🏠 Sar Senapati Santaji Ghorpade Home (Near Rani Vijayadevi High School, Kapshi)",
+        lat: 16.334644162098872,
+        lon: 74.28522568921201
+      },
+      {
+        name: "👞 Sheetal Leather Works (Kapshi)",
+        lat: 16.33299940578383,
+        lon: 74.28402540067489
+      }
+    ];
+
+    const map = L.map('map').setView([16.3348, 74.2852], 16);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const directions = ['top', 'right', 'bottom', 'left'];
+    const offsets = [[0, -12], [12, 0], [0, 12], [-12, 0]];
+
+    // Custom color icons for better visual clarity
+    const redIcon = new L.Icon({
+      iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+    const blueIcon = new L.Icon({
+      iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/blue-dot.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+    const greenIcon = new L.Icon({
+      iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/green-dot.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+    const yellowIcon = new L.Icon({
+      iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/yellow-dot.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+
+    const icons = [redIcon, blueIcon, greenIcon, yellowIcon];
+
+    locations.forEach((loc, i) => {
+      const marker = L.marker([loc.lat, loc.lon], { icon: icons[i % icons.length] }).addTo(map);
+      const mapUrl = `https://www.google.com/maps?q=${loc.lat},${loc.lon}`;
+
+      marker.bindPopup(
+        `<strong>${loc.name}</strong><br><a target="_blank" href="${mapUrl}">View on Google Maps</a>`
+      );
+
+      L.tooltip({
+        permanent: true,
+        direction: directions[i % 4],
+        offset: offsets[i % 4],
+        className: 'custom-label'
+      })
+      .setLatLng([loc.lat, loc.lon])
+      .setContent(`<a href="${mapUrl}" target="_blank">${loc.name}</a>`)
+      .addTo(map);
+    });
+
+    const group = L.featureGroup(locations.map(l => L.marker([l.lat, l.lon])));
+    map.fitBounds(group.getBounds().pad(0.3));
+
+    /* ===== Collapsible Info Box ===== */
+    function toggleInfo() {
+      const infoBox = document.getElementById('infoBox');
+      infoBox.style.display = (infoBox.style.display === 'none') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>

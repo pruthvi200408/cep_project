@@ -1,0 +1,292 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f0e6;
+  color: #2c2c2c;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+ @media (max-width: 768px) {
+  header {
+    margin-top: 110px; /* More space for mobile stacked navbar */
+  }
+}
+
+
+/* ======= NAVBAR SECTION ======= */
+nav {
+  width: 100%;
+  background-color: #b30000; /* 🔴 Red navbar */
+  display: flex;
+  justify-content: center; /* Centers all navbar content */
+  align-items: center;
+  padding: 14px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  margin-right: 40px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+/* On hover — only text turns yellow, no background bar */
+.nav-links a:hover {
+  color: #ffcc00;
+  background: none;
+}
+
+.nav-links a.active {
+  color: #ffcc00;
+  font-weight: 700;
+  border-bottom: 2px solid #ffcc00;
+  pointer-events: none;
+}
+
+/* ===== HEADER SECTION ===== */
+header {
+  background: url('atharv.jpeg') center/cover no-repeat;
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: #fff;
+  margin-top: 70px;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+header h1 {
+  font-size: 3rem;
+  z-index: 1;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+}
+
+/* ===== FORM SECTION ===== */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  color: #333; 
+}
+h2 { text-align: center; margin-bottom: 25px; font-size: 2rem; }
+form { display: flex; flex-direction: column; gap: 18px; }
+label { font-weight: 500; margin-bottom: 5px; display: block; }
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus, textarea:focus { box-shadow: 0 0 8px #27ae60; }
+textarea { min-height: 120px; resize: vertical; }
+
+/* ===== STAR RATING ===== */
+.stars {
+  display: flex;
+  justify-content: center;
+  flex-direction: row-reverse;
+  gap: 10px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.stars input { display: none; }
+.stars label {
+  color: #bbb;
+  transition: transform 0.3s, color 0.3s;
+}
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+  color: #FFD700;
+  transform: scale(1.2);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  background: linear-gradient(135deg, #27ae60, #219150);
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+  }
+  .logo {
+    margin: 10px 0;
+  }
+}
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Kapshi Heritage</div>
+    <ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+  </nav>
+
+  <header>
+    <h1>Visitor Feedback</h1>
+  </header>
+
+  <div class="container">
+    <h2>We Value Your Feedback</h2>
+    
+    <form id="feedbackForm" action="submit_feedback.php" method="post">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+      <div>
+        <label for="mobile">Your Mobile Number</label>
+        <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+        <span class="error" id="mobileError">Please enter a valid 10-digit number.</span>
+      </div>
+      <div>
+        <label>Rate Your Experience</label>
+        <div class="stars">
+          <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+          <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+          <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+          <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+          <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
+        </div>
+      </div>
+      <div>
+        <label for="feedback">Your Feedback</label>
+        <textarea id="feedback" name="feedback" placeholder="Write your feedback here..." required></textarea>
+      </div>
+      <button type="submit" class="btn">Submit Feedback</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 TravelVishwa | Designed for Rural Tourism & Heritage</p>
+    <p>📍 Kapshi Village, District Kolhapur, Maharashtra </p>
+    <p>📞 +91 9876543210 | ✉ tourism@kapshivillage.in</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const mobileInput = document.getElementById("mobile");
+    const mobileError = document.getElementById("mobileError");
+    // Updated pattern to ensure it starts with 6-9 and is 10 digits
+    const mobilePattern = /^[6-9]\d{9}$/; 
+
+    mobileInput.addEventListener("input", function() {
+      if (mobilePattern.test(mobileInput.value)) {
+        mobileError.style.display = "none";
+        mobileInput.style.boxShadow = "0 0 8px #27ae60";
+      } else {
+        mobileError.style.display = "block";
+        mobileInput.style.boxShadow = "0 0 8px red";
+      }
+    });
+
+    /*
+      MODIFICATION 2:
+      The submit listener now only performs validation.
+      If the mobile number is invalid, it PREVENTS submission.
+      If it's valid, it does nothing, allowing the form to submit normally to submit_feedback.php.
+      The 'alert()' for success is removed.
+    */
+    form.addEventListener("submit", function(e) {
+      if (!mobilePattern.test(mobileInput.value)) {
+        e.preventDefault(); // Stop submission ONLY if invalid
+        mobileError.style.display = "block";
+        mobileInput.style.boxShadow = "0 0 8px red";
+      }
+      // If valid, the form submits to the PHP script.
+    });
+  </script>
+
+  <script>
+    window.addEventListener('load', function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('status') === 'success') {
+        alert('✅ Feedback submitted successfully! Thank you.');
+        // Optional: remove the query parameter from URL
+        window.history.replaceState(null, '', window.location.pathname);
+      } else if (params.get('status') === 'error') {
+        alert('⚠️ There was an error submitting your feedback. Please try again.');
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  </script>
+</body>
+</html>

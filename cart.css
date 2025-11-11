@@ -1,0 +1,177 @@
+/* 🌟 Basic Setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #fffaf0;
+  color: #333;
+  animation: fadeIn 1s ease-in;
+}
+
+/* 🛍️ Header */
+header {
+  background: linear-gradient(90deg, #b5651d, #e0a96d);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* 🛒 Cart Section */
+.cart-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.8s ease-in-out;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 🥿 Each Item Card */
+.cart-item {
+  background: #fff9f3;
+  border: 1px solid #f0d6b2;
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.cart-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🧾 Item Text */
+.cart-item h3 {
+  font-size: 1.1rem;
+  color: #b5651d;
+}
+
+.cart-item p {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 4px 0;
+}
+
+/* ❌ Remove Button */
+.cart-item .remove {
+  background-color: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.cart-item .remove:hover {
+  background-color: #d63031;
+}
+
+/* 🧮 Cart Actions */
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.cart-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.cart-actions button:first-child {
+  background: #e0a96d;
+  color: white;
+}
+
+.cart-actions button:last-child {
+  background: linear-gradient(90deg, #b5651d, #e0a96d);
+  color: white;
+}
+
+.cart-actions button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 🛒 Empty Cart Message */
+.cart-items p {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #b5651d;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* 🌈 Footer */
+footer {
+  background: #b5651d;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.02); }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cart-actions {
+    flex-direction: column;
+  }
+}

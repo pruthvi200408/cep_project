@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolhapuri Chappal Store</title>
+  <link rel="stylesheet" href="design.css" />
+</head>
+<body>
+  <header>
+    <h1>🥿 Kolhapuri Chappal</h1>
+    <h4>Crafted by hand,worn by heart - that's the Kolhapuri way"</h4>
+           <ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+  </header>
+
+  <section class="products">
+
+    <div class="product">
+      <img src="f3.jpeg" alt="Classic Kolhapuri Chappal" />
+      <h2>Classic Kolhapuri Chappal</h2>
+      <p>Material: Pure Leather</p>
+      <p>Price: ₹2100</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="f4.jpeg" alt="Shetakari Kapshi Chappal" />
+      <h2>Shetakari Kapshi Chappal</h2>
+      <p>Material: Pure Leather</p>
+      <p>Price: ₹1800</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="f1.jpeg" alt="Puneri Chappal" />
+      <h2>Puneri Chappal</h2>
+      <p>Material: Synthetic Leather</p>
+      <p>Price: ₹2100</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="f6.jpeg" alt="Minister Kapshi Chappal" />
+      <h2>Minister Kapshi Chappal</h2>
+      <p>Material: Leather Mix</p>
+      <p>Price: ₹2500</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="f5.jpeg" alt="Aamdar Kapshi Chappal" />
+      <h2>Aamdar Kapshi Chappal</h2>
+      <p>Material: Premium Leather</p>
+      <p>Price: ₹5500</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="f2.jpeg" alt="2 Gonda Kapshi Chappal" />
+      <h2>2 Gonda Kapshi Chappal</h2>
+      <p>Material: Handcrafted Leather</p>
+      <p>Price: ₹2500</p>
+      <label>Size:
+        <select required>
+          <option value="">Select</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+          <option>10</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button class="add-cart">Add to Cart</button>
+        <button class="buy-now">Buy Now</button>
+      </div>
+    </div>
+ <h4><button class="view-cart-btn" onclick="window.location.href='cart.html'">🛒 View Cart</button></h4>
+  </section>
+
+  <footer>
+    <p>© 2025 Shital Leather Works | Shravan Powar</p>
+    <p>📞 Contact - 9921153624</p>
+    <p>📍 Address - Senapati Kapshi, Kagal, Kolhapur</p>
+  </footer>
+
+  <script>
+    // This is your existing script, modified to work with localStorage
+    // This script handles the 'Add to Cart' and 'Buy Now' logic
+    
+    // Add-to-cart logic
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const card = e.target.closest('.product');
+        const size = card.querySelector('select').value;
+        
+        if (!size) {
+          alert('⚠️ Please select a size to add to cart.');
+          return;
+        }
+
+        const name  = card.querySelector('h2').textContent;
+        const price = card.querySelectorAll('p')[1].textContent;
+        
+        // Get existing cart or create new one
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push({ name, price, size });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        alert('🛒 Item added to cart!');
+      });
+    });
+
+    // “Buy Now” needs a size selected
+    document.querySelectorAll('.buy-now').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const card = e.target.closest('.product');
+        const size = card.querySelector('select').value;
+
+        if (!size) {
+          alert('⚠️ Please select a size before proceeding to checkout.');
+          return;
+        }
+
+        // Keep product details for the checkout page
+        const name  = card.querySelector('h2').textContent;
+        const price = card.querySelectorAll('p')[1].textContent;
+        
+        // Store as a single object (not an array)
+        localStorage.setItem('selectedProduct', JSON.stringify({ name, price, size }));
+
+        window.location.href = 'checkout.html';
+      });
+    });
+</script>
+
+  <script>
+    window.addEventListener('load', function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('status') === 'order_success') {
+        alert('✅ Thank you for your order! It has been placed successfully.');
+        // Optional: remove the query parameter from URL
+        window.history.replaceState(null, '', window.location.pathname);
+        // Optional: clear the cart/product after successful order
+        localStorage.removeItem('selectedProduct');
+        localStorage.removeItem('cart');
+      }
+    });
+  </script>
+</body>
+</html>

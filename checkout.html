@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Kolhapuri Chappal Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧾 Checkout</h1>
+       <ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+  </header>
+
+  <section class="checkout">
+    
+    <div id="order-summary" class="order-summary">
+      <h3>🥿 Order Summary</h3>
+      <div id="product-info"><p>Loading your product(s)...</p></div>
+    </div>
+
+    <form id="checkoutForm" action="place_order.php" method="post">
+      <h2>Enter Your Details</h2>
+
+      <label>Full Name:
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+      </label>
+
+      <label>Email:
+        <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+      </label>
+
+      <label>Mobile Number:
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="10-digit number" maxlength="10">
+      </label>
+
+      <label>Address:
+        <textarea id="address" name="address" required placeholder="Full delivery address"></textarea>
+      </label>
+
+      <label>Payment Method:
+        <select id="payment" name="payment" required>
+          <option value="">Select</option>
+          <option>Cash on Delivery</option>
+          <option>UPI / Google Pay</option>
+          <option>Credit/Debit Card</option>
+        </select>
+      </label>
+      
+      <input type="hidden" id="order_details" name="order_details" value="">
+
+      <button type="submit">Confirm & Place Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Shital Leather Works | Thank you for shopping 🥿</p>
+  </footer>
+
+  <script>
+    /*
+      MODIFICATION 3:
+      This script now runs on page load. It:
+      1. Gets the order data from localStorage.
+      2. Displays it in the #product-info div (as before).
+      3. CRITICALLY: It also puts a string/JSON version of the order
+         into the new hidden input field '#order_details'.
+    */
+    window.addEventListener('load', function() {
+        const orderData = JSON.parse(localStorage.getItem('selectedProduct'));
+        const infoBox = document.getElementById('product-info');
+        const hiddenOrderField = document.getElementById('order_details');
+        
+        let displayHTML = '';
+        let detailsForPHP = '';
+
+        if (orderData) {
+            if (Array.isArray(orderData)) {
+                // If coming from cart (an array of items)
+                displayHTML = orderData.map(item => 
+                  `<p>${item.name} (Size ${item.size}) - ${item.price}</p>`
+                ).join('');
+                // We'll store the array as a JSON string for the DB
+                detailsForPHP = JSON.stringify(orderData);
+                
+            } else {
+                // If coming from Buy Now (a single object)
+                displayHTML = `<p>${orderData.name} (Size ${orderData.size}) - ${orderData.price}</p>`;
+                // We'll store the object as a JSON string for the DB
+                detailsForPHP = JSON.stringify(orderData);
+            }
+        } else {
+            displayHTML = "<p>Your cart is empty or item not found.</p>";
+        }
+        
+        infoBox.innerHTML = displayHTML;
+        hiddenOrderField.value = detailsForPHP;
+    });
+
+    /*
+      MODIFICATION 4:
+      The submit listener now only does validation.
+      If any field is invalid, it stops the submission.
+      If ALL fields are valid, it allows the form to submit to place_order.php.
+      The success alert is removed (it will be shown on index.html).
+    */
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const payment = document.getElementById('payment').value;
+
+      if (!name || !email || !phone || !address || !payment) {
+        alert("⚠️ Please fill all fields.");
+        e.preventDefault(); // Stop submission
+        return;
+      }
+      // Use a stricter regex for phone
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("📱 Please enter a valid 10-digit phone number.");
+        e.preventDefault(); // Stop submission
+        return;
+      }
+      if (!email.includes("@") || !email.includes(".")) {
+        alert("📧 Please enter a valid email address.");
+        e.preventDefault(); // Stop submission
+        return;
+      }
+      
+      // If all checks pass, the form submits...
+      // The old alert and redirect are removed.
+    });
+  </script>
+  
+  <script>
+    window.addEventListener('load', function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('status') === 'error') {
+        alert('⚠️ There was an error placing your order. Please try again.');
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  </script>
+</body>
+</html>

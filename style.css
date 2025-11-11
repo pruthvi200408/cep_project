@@ -1,0 +1,263 @@
+/* ===============================
+   General Page Styling
+   =============================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #fdf9f4;
+  color: #333;
+}
+ /* ===============================
+   General Page Layout
+   =============================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #fffaf3; /* light warm tone */
+  color: #333;
+}
+
+/* ===============================
+   Checkout Section
+   =============================== */
+
+.checkout {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 25px 30px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Order summary */
+.order-summary {
+  background: #fff2cc;
+  border-left: 6px solid #b22222;
+  padding: 15px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.order-summary h3 {
+  margin-top: 0;
+  color: #b22222;
+  font-size: 1.4rem;
+}
+
+#product-info p {
+  margin: 5px 0;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===============================
+   Form Styles
+   =============================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+form h2 {
+  color: #b22222;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: #444;
+}
+
+input,
+textarea,
+select {
+  margin-top: 5px;
+  padding: 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #b22222;
+  outline: none;
+}
+
+/* ===============================
+   Button Styling
+   =============================== */
+
+button {
+  margin-top: 15px;
+  background-color: #b22222;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: #a31c1c;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   Footer
+   =============================== */
+
+footer {
+  margin-top: 60px;
+  background-color: #b22222;
+  color: white;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+/* ===============================
+   Responsive Design
+   =============================== */
+
+@media (max-width: 768px) {
+  .checkout {
+    width: 90%;
+    padding: 20px;
+  }
+
+  form h2 {
+    font-size: 1.3rem;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 0.95rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+}
+
+/* ===============================
+   Header Section
+   =============================== */
+
+header {
+  background-color: #b22222; /* red header */
+  color: white;
+  text-align: center;
+  padding: 18px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border-bottom: 3px solid #ffcc00;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* ===============================
+   Navigation Bar
+   =============================== */
+
+#nav-links {
+  list-style: none;
+  margin: 14px auto 0;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1100px;
+  width: 90%;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(139, 69, 19, 0.12),
+    rgba(181, 101, 29, 0.08)
+  );
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* each menu item */
+#nav-links li {
+  display: inline-block;
+}
+
+/* link styling */
+#nav-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  color: #fff;
+  background: transparent;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: color 0.22s ease, transform 0.12s ease;
+}
+
+/* hover effect — only yellow text, no yellow background */
+#nav-links a:hover {
+  color: #ffd700; /* golden yellow text */
+  background: none;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   Footer
+   =============================== */
+
+footer {
+  background-color: #b22222;
+  color: #fff;
+  text-align: center;
+  padding: 12px 0;
+  margin-top: 30px;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ===============================
+   Responsive Design
+   =============================== */
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  #nav-links {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #nav-links a {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+}

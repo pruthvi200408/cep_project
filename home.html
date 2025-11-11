@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senapati Kapshi — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========= Global Reset ========= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f0e6; /* soft heritage tone */
+      color: #2c2c2c;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* ========= Header & Navbar ========= */
+    header {
+      background: #8b4513; /* heritage brown */
+      color: #fff;
+      padding: 14px 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    nav {
+      width: 90%;
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffd700; /* gold accent */
+      transform: scale(1.05);
+    }
+
+    /* Hamburger Menu (Mobile) */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      background: #fff;
+      height: 3px;
+      width: 25px;
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #8b4513;
+        padding: 10px 0;
+        text-align: center;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* ========= Hero Section ========= */
+    .hero {
+      /* UPDATED: Replaced web link with local image */
+      background: url('chappal2.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 140px 20px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: #f5f5f5;
+    }
+
+    /* ========= About Section ========= */
+    .about {
+      text-align: center;
+      padding: 80px 20px;
+      background: #fff;
+    }
+
+    .about h2 {
+      font-size: 2.2rem;
+      color: #8b4513;
+      margin-bottom: 24px;
+    }
+
+    .about p {
+      max-width: 950px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: #3b2b1b;
+    }
+
+    /* ========= Highlights ========= */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      padding: 80px 25px;
+      background: #f5f0e6;
+      text-align: center;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h3 {
+      color: #8b4513;
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #3b2b1b;
+    }
+
+    /* ========= Feedback Preview ========= */
+    .feedback-preview {
+      background: #f9f5ed;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .feedback-preview h2 {
+      color: #8b4513;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+
+    .testimonial {
+      font-style: italic;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      color: #3b2b1b;
+    }
+
+    /* ========= Heritage Quote ========= */
+    .heritage-quote {
+      text-align: center;
+      padding: 70px 25px;
+      font-size: 1.4rem;
+      background: #8b4513;
+      color: #fff;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    /* ========= Footer ========= */
+    footer {
+      background: #2c2c2c;
+      color: #fff;
+      text-align: center;
+      padding: 18px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .about p {
+        font-size: 0.95rem;
+      }
+
+      .heritage-quote {
+        font-size: 1.05rem;
+        padding: 50px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <h1>Senapati Kapshi</h1>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+      <ul id="nav-links">
+  <li><a href="home.html">Home</a></li>
+  <li><a href="history.html">History</a></li>
+  <li><a href="map.html">Map</a></li>
+  <li><a href="index.html">Shop</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="senapati.html">Feedback</a></li>
+  <li><a href="admin.html">Admin</a></li> </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Senapati Kapshi</h2>
+      <p>The historic land of valor, devotion, and craftsmanship — birthplace of Sar Senapati Santaji Ghorpade and the traditional home of Kapshi chappal making.</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>About Our Village</h2>
+    <p>
+      <strong>Senapati Kapshi</strong> is a proud village in Maharashtra known for its rich Maratha heritage and artisanal legacy. It is home to <strong>Sar Senapati Santaji Ghorpade</strong>, the fearless Maratha general who played a crucial role in safeguarding the Swarajya against Mughal invasions.<br><br>
+      Beyond its glorious history, Kapshi is world-famous for its handcrafted <strong>Kapshi Chappals</strong> — traditional leather footwear that embodies the spirit of our artisans. Each chappal is a blend of durability, style, and legacy, passed down through generations.<br><br>
+      Our land continues to celebrate courage and craftsmanship — preserving history while inspiring the future.
+    </p>
+  </section>
+
+  <section class="highlights">
+    <div class="card">
+      <h3>🏛 History</h3>
+      <p>Learn about the legendary Sar Senapati Santaji Ghorpade and his contributions to the Maratha Empire.</p>
+    </div>
+    <div class="card">
+      <h3>👞 Kapshi Chappal</h3>
+      <p>Discover the art of traditional handmade chappals — crafted with love and skill for generations.</p>
+    </div>
+    <div class="card">
+      <h3>📷 Gallery</h3>
+      <p>See the culture, people, and heritage of Senapati Kapshi through beautiful images.</p>
+    </div>
+    <div class="card">
+      <h3>🗣 Feedback</h3>
+      <p>Hear from visitors and locals about their experience in our historical village.</p>
+    </div>
+  </section>
+
+  <section class="feedback-preview">
+    <h2>What Visitors Say</h2>
+    <p class="testimonial">“A powerful blend of history and craftsmanship — a must-visit place.” — Visitor from Kolhapur</p>
+    <p class="testimonial">“Truly inspiring to see the legacy of Santaji Ghorpade preserved here.” — Tourist from Pune</p>
+  </section>
+
+  <section class="heritage-quote">
+    “The land where bravery and artistry walk hand in hand — Senapati Kapshi.”
+  </section>
+
+  <footer>
+    © 2025 Senapati Kapshi | Designed by Atharv Talaskar
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
